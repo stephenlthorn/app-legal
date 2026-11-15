@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harbor Privacy Policy</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.7; color: #1c1c1e; background: #f5f5f7; padding: 40px 20px; }
+    .container { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 48px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .back { display: inline-block; margin-bottom: 24px; color: #0071e3; text-decoration: none; font-size: 14px; }
+    .back:hover { text-decoration: underline; }
+    h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; color: #000; }
+    .meta { font-size: 13px; color: #86868b; margin-bottom: 36px; }
+    h2 { font-size: 18px; font-weight: 600; margin: 32px 0 12px; color: #000; border-bottom: 1px solid #e5e5e5; padding-bottom: 8px; }
+    h3 { font-size: 15px; font-weight: 600; margin: 20px 0 8px; }
+    p { margin-bottom: 14px; color: #1c1c1e; }
+    ul { margin: 0 0 14px 20px; }
+    li { margin-bottom: 6px; }
+    .contact-box { background: #f0f0f5; border-radius: 10px; padding: 20px 24px; margin-top: 40px; }
+    .contact-box p { margin: 0; font-size: 14px; }
+    strong { font-weight: 600; }
+    .summary { background: #eef6ff; border-left: 4px solid #0071e3; border-radius: 4px; padding: 14px 18px; margin: 20px 0; font-size: 15px; }
+    .disclaimer { background: #fff8e6; border-left: 4px solid #ffcc00; border-radius: 4px; padding: 14px 18px; margin: 20px 0; font-size: 14px; }
+    code { background: #f0f0f5; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    @media (max-width: 600px) { .container { padding: 28px 20px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="/app-legal/">&larr; Back to Apps</a>
+    <h1>Harbor Privacy Policy</h1>
+    <p class="meta">Effective Date: November 13, 2026</p>
+
+    <div class="summary">
+      <strong>In short:</strong> Harbor has no accounts, no analytics, no advertising and no tracking. Your hosts, keys and terminal sessions stay on your devices and in your own iCloud, and your terminal traffic goes straight from your device to your own servers. If you turn on alerts, a small push server run by the developer keeps a push token and a few settings so it can wake your device. It cannot read the alerts it forwards.
+    </div>
+
+    <p>This policy explains what the Harbor app for iPhone and iPad stores, what it sends over the internet and to whom, and how you can control it. "We" means the developer of Harbor.</p>
+    <p><strong>Contact:</strong> <a href="mailto:stephenlthorn@gmail.com">stephenlthorn@gmail.com</a></p>
+
+    <h2 id="what-we-collect">1. What We Collect</h2>
+    <p>Harbor has no accounts. It contains no analytics, advertising, crash-reporting or tracking software, and no third-party SDKs. We do not track you across other companies' apps or websites, and we do not sell or share your data. The only information that reaches a server we run is the alert registration described in section 5, and only if you turn alerts on.</p>
+
+    <h2 id="on-device">2. What Stays on Your Device</h2>
+    <ul>
+      <li><strong>Hosts and settings:</strong> the servers you add, their addresses and user names, your preferences, themes, snippets and session templates.</li>
+      <li><strong>Passwords and keys:</strong> kept in the iOS Keychain. Keys made in the Secure Enclave never leave the device.</li>
+      <li><strong>Terminal content:</strong> what you see and type in a session is shown on your device and sent to your own server. It is not sent to us.</li>
+    </ul>
+
+    <h2 id="icloud">3. iCloud</h2>
+    <p>Harbor syncs your hosts, settings, themes, snippets, templates, tab names, order, pins, hidden state and known host keys through your private iCloud (CloudKit) database. SSH keys sync through iCloud Keychain, and Secure Enclave keys never leave the device they were made on. This data lives in your Apple account under Apple's terms. The developer cannot read any of it.</p>
+
+    <h2 id="ssh">4. SSH Connections</h2>
+    <p>Harbor connects directly from your device to the servers you choose, using SSH. Those connections do not pass through us, and terminal content never reaches us. Your server's own policies apply to what it records.</p>
+
+    <h2 id="alerts">5. Alerts (Optional)</h2>
+    <p>Alerts are off until you set them up. When you do, the app registers its Apple push token and your alert preferences (needs you, task finished) with <code>push.stephenthorn.com</code> under a random channel id. The server keeps the push token, those preferences and SHA-256 hashes of the channel tokens.</p>
+    <p>The text of each alert is encrypted end to end on your Mac, with keys that only your devices and your Mac hold. The server forwards the encrypted alert to the Apple Push Notification service and cannot read, store or log it.</p>
+    <p>To limit abuse, the server also keeps a SHA-256 hash of the IP address that created a channel, only to rate-limit channel creation. An IPv4 address can be worked out from that hash, so we treat it as the IP address itself. It is deleted within two hours of the last request.</p>
+    <p>Turning alerts off, or removing the host, deletes the registration. Push tokens that Apple reports as invalid are deleted.</p>
+
+    <h2 id="mac-helper">6. The Mac Helper (Optional)</h2>
+    <p>With your consent, Harbor adds a small helper to the Mac you connect to. It creates <code>~/.harbor/</code> and adds Claude Code hook entries to the settings file you choose, after backing that file up. To remove it, run <code>~/.harbor/bin/harbor-hooks uninstall --settings &lt;path&gt;</code>, then delete the <code>~/.harbor</code> folder.</p>
+
+    <h2 id="third-parties">7. Third Parties</h2>
+    <ul>
+      <li><strong>Apple:</strong> the Apple Push Notification service (alerts), iCloud (sync) and the App Store (purchase and updates), under Apple's own policies.</li>
+      <li><strong>Cloudflare:</strong> hosts the push server and processes IP addresses to route requests. The server logs only error events, with no IP address, push token or alert text.</li>
+    </ul>
+
+    <h2 id="your-choices">8. Your Choices</h2>
+    <ul>
+      <li>Turn alerts off in Harbor, or remove a host, to delete its registration with the push server.</li>
+      <li>Turn off iCloud for Harbor in iOS Settings to stop syncing.</li>
+      <li>Delete a host, key or snippet in the app to remove it from your devices and your iCloud.</li>
+      <li>Email us to ask about the data in section 5.</li>
+    </ul>
+
+    <h2 id="childrens-privacy">9. Children's Privacy</h2>
+    <p>Harbor is not directed at children under 13, and we do not knowingly collect information from them.</p>
+
+    <h2 id="changes">10. Changes</h2>
+    <p>If this policy changes, we will update the date at the top of this page and describe the change in the app's release notes.</p>
+
+    <div class="contact-box" id="contact">
+      <p><strong>Contact:</strong> <a href="mailto:stephenlthorn@gmail.com">stephenlthorn@gmail.com</a></p>
+    </div>
+  </div>
+</body>
+</html>

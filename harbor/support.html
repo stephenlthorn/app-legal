@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harbor Support</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.7; color: #1c1c1e; background: #f5f5f7; padding: 40px 20px; }
+    .container { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 48px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .back { display: inline-block; margin-bottom: 24px; color: #0071e3; text-decoration: none; font-size: 14px; }
+    .back:hover { text-decoration: underline; }
+    h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; color: #000; }
+    .meta { font-size: 13px; color: #86868b; margin-bottom: 36px; }
+    h2 { font-size: 18px; font-weight: 600; margin: 32px 0 12px; color: #000; border-bottom: 1px solid #e5e5e5; padding-bottom: 8px; }
+    h3 { font-size: 15px; font-weight: 600; margin: 20px 0 8px; }
+    p { margin-bottom: 14px; color: #1c1c1e; }
+    ul { margin: 0 0 14px 20px; }
+    li { margin-bottom: 6px; }
+    .contact-box { background: #f0f0f5; border-radius: 10px; padding: 20px 24px; margin-top: 40px; }
+    .contact-box p { margin: 0; font-size: 14px; }
+    strong { font-weight: 600; }
+    .summary { background: #eef6ff; border-left: 4px solid #0071e3; border-radius: 4px; padding: 14px 18px; margin: 20px 0; font-size: 15px; }
+    .disclaimer { background: #fff8e6; border-left: 4px solid #ffcc00; border-radius: 4px; padding: 14px 18px; margin: 20px 0; font-size: 14px; }
+    code { background: #f0f0f5; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    @media (max-width: 600px) { .container { padding: 28px 20px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="/app-legal/">&larr; Back to Apps</a>
+    <h1>Harbor Support</h1>
+    <p class="meta">Harbor: tmux &amp; SSH for iPhone and iPad &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a></p>
+
+    <h2 id="what-you-need">What You Need</h2>
+    <ul>
+      <li>An iPhone or iPad with iOS or iPadOS 26 or later.</li>
+      <li>An SSH server with tmux installed, such as a Mac with Remote Login turned on, reached over Tailscale or your local network.</li>
+      <li>An Ed25519 or ECDSA key, or a password.</li>
+    </ul>
+
+    <h2 id="getting-started">Getting Started</h2>
+    <ol>
+      <li>Add a host in Harbor with its address and user name.</li>
+      <li>Copy the public key Harbor shows you into <code>~/.ssh/authorized_keys</code> on that server.</li>
+      <li>Connect, and check that the fingerprint Harbor shows matches your server before you accept it.</li>
+    </ol>
+
+    <h2 id="demo">Try It Without a Server</h2>
+    <p>On the first screen, tap <strong>Try a demo host</strong> to look around with sample sessions. No server is needed.</p>
+
+    <h2 id="alerts">Alerts</h2>
+    <p>Alerts tell you when a Claude Code session needs you or a task has finished. Harbor sets them up over SSH: choose the Claude settings file or files to use, and Harbor adds the hooks and registers your device. To check the setup, run <code>harbor-notify test</code> on the Mac. Alerts are optional and can be turned off at any time. The <a href="privacy.html#alerts">privacy policy</a> explains what the push server keeps.</p>
+
+    <h2 id="faq">Questions</h2>
+    <h3>Can I use RSA keys?</h3>
+    <p>No. Current OpenSSH rejects the SHA-1 signatures that the app's SSH library would produce for RSA. Use Ed25519 or ECDSA, or a password.</p>
+    <h3>Does Harbor support mosh?</h3>
+    <p>No. Harbor uses SSH and tmux.</p>
+    <h3>Why did my Mac window change size?</h3>
+    <p>While you use Harbor, the tmux window fits your phone. It snaps back when you type on the Mac. Turn on "Keep the Mac's size" for a host to stop it resizing.</p>
+    <h3>What is the difference between hide and kill?</h3>
+    <p>Hide removes a session's tab from Harbor only, and the session keeps running. Kill ends the tmux session on the server, and Harbor asks you to confirm first.</p>
+    <h3>Does my setup sync between devices?</h3>
+    <p>Yes. Hosts, settings, themes, snippets, templates and tab layout sync through your private iCloud. SSH keys sync through iCloud Keychain.</p>
+
+    <div class="contact-box" id="contact">
+      <p><strong>Contact:</strong> <a href="mailto:stephenlthorn@gmail.com">stephenlthorn@gmail.com</a>. To report a problem with a purchase, use <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
+    </div>
+  </div>
+</body>
+</html>
