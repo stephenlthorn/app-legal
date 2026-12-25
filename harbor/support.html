@@ -52,6 +52,17 @@
     <h2 id="alerts">Alerts</h2>
     <p>Alerts tell you when a Claude Code session needs you or a task has finished. Harbor sets them up over SSH: choose the Claude settings file or files to use, and Harbor adds the hooks and registers your device. To check the setup, run <code>harbor-notify test</code> on the Mac. Alerts are optional and can be turned off at any time. The <a href="privacy.html#alerts">privacy policy</a> explains what the push server keeps.</p>
 
+    <h2 id="prompts">Answering Claude Code Prompts</h2>
+    <p>These answers describe Harbor 1.3.1 and later.</p>
+    <h3>How does Harbor send my answer?</h3>
+    <p>When you tap an answer in the app, Harbor first checks that the same prompt is still showing in the session. If the prompt has changed, nothing is sent.</p>
+    <h3>Why does a prompt in the list only offer to open it?</h3>
+    <p>The prompt is long, cut off, or about a file or web page. Open the session to read all of it, then answer there.</p>
+    <h3>Why are the answers hidden while I type?</h3>
+    <p>Harbor shows the answers only when there is room for them next to the command, which may scroll. Tap <strong>Hide keyboard</strong> to make room. In landscape with very large text, turn the phone upright.</p>
+    <h3>Why did my tap on an answer do nothing?</h3>
+    <p>Answers rest for a moment when they first appear or move, so a tap meant for something else can't answer a prompt. Wait a moment and tap again.</p>
+
     <h2 id="faq">Questions</h2>
     <h3>Can I use RSA keys?</h3>
     <p>No. Current OpenSSH rejects the SHA-1 signatures that the app's SSH library would produce for RSA. Use Ed25519 or ECDSA, or a password.</p>
