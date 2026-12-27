@@ -70,6 +70,7 @@
       <li>The pane has fewer than 9 rows, for example in a small split.</li>
       <li>The screen shows a Claude Code prompt or a numbered list that looks like one, including one in your own last message.</li>
       <li>Some messages in Hindi or with joined emoji left Claude Code's box drawn wrongly.</li>
+      <li>The text has several lines and the shell is not zsh or fish. Send the lines one by one: in bash and others each line would run as it arrives, and the next one could answer a program that the first one started.</li>
       <li>The snippet is only Return, and Claude Code is running. In a shell it still works.</li>
       <li>The server is a Linux machine that hides its running programs, or has no <code>ps</code>. Text for a shell is always held back there.</li>
     </ul>
@@ -79,7 +80,6 @@
     <h3>What can this check not catch?</h3>
     <ul>
       <li>Harbor looks at the screen just before it types. A question that appears in the same moment, usually a few hundredths of a second and up to a few tenths on a busy computer, can be missed.</li>
-      <li>In bash, sh, dash and ksh, each line of a longer text runs as it arrives. If one line starts Claude Code or <code>ssh</code>, the next lines can go there. Send such commands one at a time. In zsh and fish the lines wait for a single Return.</li>
     </ul>
     <p>Look at the terminal before you send something important.</p>
     <h3>Why did my tap on an answer do nothing?</h3>
