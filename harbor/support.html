@@ -61,14 +61,27 @@
     <h3>Why are the answers hidden while I type?</h3>
     <p>Harbor shows the answers only when there is room for them next to the command, which may scroll. Tap <strong>Hide keyboard</strong> to make room. In landscape with very large text, turn the phone upright.</p>
     <h3>Why was my message, snippet or pasted text not sent?</h3>
-    <p>Claude Code was waiting for an answer, or Harbor couldn't tell. Text sent at that moment could approve a command, so Harbor holds it back. Answer the prompt first, then send again. A message you wrote stays where you wrote it. Keys you press yourself still go through. In Harbor 1.3 and earlier this check is missing, so please update.</p>
+    <p>Text sent while Claude Code waits for an answer could approve a command. So Harbor types only in two places: Claude Code's own input box, and a shell that is waiting in that pane. Everywhere else it sends nothing and tells you. A message you wrote stays where you wrote it. In Harbor 1.3 and earlier this check is missing, so please update.</p>
     <p>In Harbor 1.3.1, text is also held back in these cases, even when nothing is waiting:</p>
     <ul>
-      <li>The terminal is running Vim, Neovim, Emacs, or another tmux or screen. Claude Code could be waiting inside it, and Harbor can't tell.</li>
-      <li>The terminal has fewer than 9 rows, for example in a small split.</li>
-      <li>The screen still shows an old Claude Code prompt, or a list or menu that looks like one. Clear the screen, then send again.</li>
+      <li>The pane is connected to another computer with <code>ssh</code>, or is inside a container. Claude Code's own box still works there.</li>
+      <li>The pane is running another program, such as Vim, Emacs, Python, a database, a password question, another tmux, or another AI tool such as Codex.</li>
+      <li>Claude Code is stopped or running in the background of that shell.</li>
+      <li>The pane has fewer than 9 rows, for example in a small split.</li>
+      <li>The screen shows a Claude Code prompt or a numbered list that looks like one, including one in your own last message.</li>
+      <li>Some messages in Hindi or with joined emoji left Claude Code's box drawn wrongly.</li>
+      <li>The snippet is only Return, and Claude Code is running. In a shell it still works.</li>
+      <li>The server is a Linux machine that hides its running programs, or has no <code>ps</code>. Text for a shell is always held back there.</li>
     </ul>
-    <p>You can always type with the keyboard instead. Harbor reads what is on the screen, so look at the terminal before you send something important.</p>
+    <p>Look at the screen, then type with the keyboard. Keys you press yourself always go through.</p>
+    <h3>Why is my text in the terminal, but Return wasn't pressed?</h3>
+    <p>Harbor looks again after your text arrives, and presses Return only if the text is in the right place. If a question from Claude Code came up in between, or the text is taller than the pane, it stops there. Check the screen for a question before you press Return yourself.</p>
+    <h3>What can this check not catch?</h3>
+    <ul>
+      <li>Harbor looks at the screen just before it types. A question that appears in the same moment, usually a few hundredths of a second and up to a few tenths on a busy computer, can be missed.</li>
+      <li>In bash, sh, dash and ksh, each line of a longer text runs as it arrives. If one line starts Claude Code or <code>ssh</code>, the next lines can go there. Send such commands one at a time. In zsh and fish the lines wait for a single Return.</li>
+    </ul>
+    <p>Look at the terminal before you send something important.</p>
     <h3>Why did my tap on an answer do nothing?</h3>
     <p>Answers rest for a moment when they first appear or move, so a tap meant for something else can't answer a prompt. Wait a moment and tap again.</p>
 
