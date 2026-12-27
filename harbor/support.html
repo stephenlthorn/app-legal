@@ -72,6 +72,7 @@
       <li>Some messages in Hindi or with joined emoji left Claude Code's box drawn wrongly.</li>
       <li>The text has several lines and goes to a shell. Send the lines one by one: otherwise a later line could answer a program that the first one started. In Claude Code's box several lines work.</li>
       <li>The text is one very long line, over 900 bytes (about 900 plain letters), and goes to a shell. Some shells would cut it and run the first part.</li>
+      <li>The text has a tab and goes to a shell. The shell would complete a file name there and could run something else. Use spaces.</li>
       <li>The snippet is only Return, and Claude Code is running. In a shell it still works.</li>
       <li>The server is a Linux machine that hides its running programs, or has no <code>ps</code>. Text for a shell is always held back there.</li>
     </ul>
