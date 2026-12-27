@@ -71,6 +71,7 @@
       <li>The screen shows a Claude Code prompt or a numbered list that looks like one, including one in your own last message.</li>
       <li>Some messages in Hindi or with joined emoji left Claude Code's box drawn wrongly.</li>
       <li>The text has several lines and goes to a shell. Send the lines one by one: otherwise a later line could answer a program that the first one started. In Claude Code's box several lines work.</li>
+      <li>The text is one very long line, over 900 bytes (about 900 plain letters), and goes to a shell. Some shells would cut it and run the first part.</li>
       <li>The snippet is only Return, and Claude Code is running. In a shell it still works.</li>
       <li>The server is a Linux machine that hides its running programs, or has no <code>ps</code>. Text for a shell is always held back there.</li>
     </ul>
@@ -80,6 +81,7 @@
     <h3>What can this check not catch?</h3>
     <ul>
       <li>Harbor looks at the screen just before it types. A question that appears in the same moment, usually a few hundredths of a second and up to a few tenths on a busy computer, can be missed.</li>
+      <li>If a script in your shell is waiting for a single key and then starts Claude Code, part of your text can reach Claude Code as it starts.</li>
     </ul>
     <p>Look at the terminal before you send something important.</p>
     <h3>Why did my tap on an answer do nothing?</h3>
