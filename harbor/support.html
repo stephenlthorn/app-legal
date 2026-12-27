@@ -82,6 +82,7 @@
     <h3>What can this check not catch?</h3>
     <ul>
       <li>Harbor looks at the screen just before it types. A question that appears in the same moment, usually a few hundredths of a second and up to a few tenths on a busy computer, can be missed.</li>
+      <li>If the computer stops for a moment, for example because it goes to sleep, exactly between Harbor's last look and Return, a question that arrives in that pause can be answered. In our tests this happened with older versions of Claude Code (2.1.107 and 2.1.198) and not with 2.1.283 or 2.1.358, so keep Claude Code up to date.</li>
       <li>If a script in your shell is waiting for a single key and then starts Claude Code, part of your text can reach Claude Code as it starts.</li>
     </ul>
     <p>Look at the terminal before you send something important.</p>
